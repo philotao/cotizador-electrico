@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-rgb: 250, 250, 250;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Animación de carga */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Chat bubbles */
+.chat-bubble-user {
+  @apply bg-electric-600 text-white rounded-2xl rounded-br-md px-4 py-2;
+}
+
+.chat-bubble-assistant {
+  @apply bg-white border border-gray-200 rounded-2xl rounded-bl-md px-4 py-2 shadow-sm;
+}
+
+/* Tablas */
+.table-materials {
+  @apply w-full text-sm;
+}
+
+.table-materials th {
+  @apply bg-gray-100 px-3 py-2 text-left font-medium text-gray-700;
+}
+
+.table-materials td {
+  @apply px-3 py-2 border-b border-gray-100;
+}
+
+.table-materials tr:hover {
+  @apply bg-gray-50;
+}
+
+/* Input focus */
+input:focus, textarea:focus, select:focus {
+  @apply outline-none ring-2 ring-electric-500 border-transparent;
+}
+
+/* Botón primario */
+.btn-primary {
+  @apply bg-electric-600 hover:bg-electric-700 text-white font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium px-4 py-2 rounded-lg transition-colors duration-200;
+}
+
+/* Card */
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-200 p-4;
+}
+
+/* Markdown en respuestas */
+.prose-chat {
+  @apply text-gray-800;
+}
+
+.prose-chat h1, .prose-chat h2, .prose-chat h3 {
+  @apply font-semibold text-gray-900 mt-4 mb-2;
+}
+
+.prose-chat ul {
+  @apply list-disc list-inside my-2;
+}
+
+.prose-chat ol {
+  @apply list-decimal list-inside my-2;
+}
+
+.prose-chat table {
+  @apply w-full my-3 text-sm;
+}
+
+.prose-chat th {
+  @apply bg-gray-100 px-2 py-1 text-left font-medium;
+}
+
+.prose-chat td {
+  @apply px-2 py-1 border-b border-gray-100;
+}
+
+.prose-chat code {
+  @apply bg-gray-100 px-1 py-0.5 rounded text-sm font-mono;
+}
+
+.prose-chat pre {
+  @apply bg-gray-900 text-gray-100 p-3 rounded-lg overflow-x-auto my-3;
+}
+
+.prose-chat pre code {
+  @apply bg-transparent px-0 py-0;
+}
